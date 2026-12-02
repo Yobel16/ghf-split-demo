@@ -93,7 +93,6 @@ def main():
         if not pk["tail_reg"]:
             pk["tail_reg"] = "RP-C9002"
     mp.write_text(json.dumps(m, indent=1), encoding="utf-8")
-    shutil.copy(BATCH / "review" / "packet_001.png", pathlib.Path(__file__).parent / "docs" / "contact-sheet.png")
     assert g.cmd_confirm(BATCH) == 0
     assert g.cmd_split(BATCH) == 0
     assert g.cmd_verify(BATCH) == 0

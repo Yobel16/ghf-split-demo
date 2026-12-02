@@ -57,7 +57,7 @@ for i, n in enumerate(out_names):
 
 # left: the contact sheet a person reads to type the handwritten date
 card((48, 130 + OFF, 928, 800 + OFF), "1  Confirm: the contact sheet for packet GH 900001")
-sheet = Image.open(HERE / "docs" / "contact-sheet.png").convert("RGB")
+sheet = Image.open(HERE / "demo-scans" / "17OCT2026" / "review" / "packet_001.png").convert("RGB")
 sw = 832
 sheet = sheet.resize((sw, int(sheet.height * sw / sheet.width)), Image.LANCZOS)
 img.paste(sheet, (72, 180 + OFF))
