@@ -14,7 +14,7 @@ I built it with Claude Code. It is a working tool I use at work. This public cop
 
 The date step is manual on purpose. The tool does not guess handwriting.
 
-![Contact sheet for one packet](docs/contact-sheet.png)
+![ghf-split overview: the contact sheet a person reviews, the split and verify output, and the five steps](docs/overview.png)
 
 ## Run the demo
 

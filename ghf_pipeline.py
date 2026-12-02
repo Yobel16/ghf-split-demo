@@ -183,10 +183,12 @@ def build_packets(src_name, pages, serial_text=None):
 def contact_sheet(doc, pk, out_png):
     """One PNG per packet: GHF page, GHF bottom-left date crop, GHF top-right crop, ATL/job card thumbnails."""
     sheet = pymupdf.open(); pg = sheet.new_page(width=1400, height=1000)
+    pg.draw_rect(pg.rect, color=None, fill=(0.94, 0.95, 0.97))
     def put(page, rect, clip=None, dpi=110):
         r = page.rect
         c = None if clip is None else pymupdf.Rect(r.x0 + r.width * clip[0], r.y0 + r.height * clip[1], r.x0 + r.width * clip[2], r.y0 + r.height * clip[3])
         pg.insert_image(pymupdf.Rect(*rect), pixmap=page.get_pixmap(dpi=dpi, clip=c, colorspace=pymupdf.csRGB))
+        pg.draw_rect(pymupdf.Rect(*rect), color=(0.55, 0.58, 0.66), width=1)
     first = doc[pk["start"] - 1]
     put(first, (10, 10, 500, 700))
     put(first, (520, 10, 1390, 330), clip=(0, 0.8, 0.5, 1), dpi=200)   # date + mechanic signature
