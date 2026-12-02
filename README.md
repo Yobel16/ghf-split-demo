@@ -1,5 +1,7 @@
 # ghf-split
 
+[![ci](https://github.com/Yobel16/ghf-split-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Yobel16/ghf-split-demo/actions/workflows/ci.yml)
+
 **Turns one big scan of aircraft maintenance paperwork into one correctly named PDF per job, and checks that no page went missing.**
 
 ## The problem
