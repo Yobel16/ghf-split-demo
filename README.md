@@ -1,20 +1,24 @@
 # ghf-split
 
-A command-line tool that splits batch scans of aircraft line maintenance paperwork into one PDF per work package. It names each file from the fields it reads and flags missing or mismatched pages. A person confirms the handwritten completion date before any file is written.
+**Turns one big scan of aircraft maintenance paperwork into one correctly named PDF per job, and checks that no page went missing.**
+
+## The problem
+
+After each aircraft visit, the line maintenance crew signs a stack of paper forms: a ground handling form, a job card and a technical log page. The stack is scanned in batches, so one PDF holds the pages of many jobs, mixed together. Each job's pages must be found, cut out, named with its reference numbers and filed with the right customer record. By hand, a batch takes a long time, and a missed page or a typo in a file name is easy to make and hard to find later.
+
+## What this tool does
+
+1. `detect` reads every page with OCR (tesseract). It groups pages into one packet per ground handling form number and picks out the registration, job card number and log number.
+2. It draws one contact sheet per packet (below): the form, a crop of the handwritten completion date, and the log page.
+3. `confirm` accepts a packet only when it has a valid completion date. A wrong date in a maintenance record is worse than one extra check, so the tool never guesses handwriting. It shows the crop and takes the date as input.
+4. `split` writes one PDF per packet and never overwrites a file. The source scans are not modified.
+5. `verify` checks that the file count and the page totals add up.
+
+Everything except the handwritten date is automatic, and a packet with a missing or invalid date is blocked before any file is written.
 
 I built it with Claude Code. It is a working tool I use at work. This public copy runs on sample documents I made for it, so no company record is included.
 
-## What it does
-
-1. `detect` reads each page of the scanned PDFs with OCR (tesseract) and groups pages into packets, one per ground handling form number.
-2. It draws a contact sheet image per packet (see below) so a person can read the handwritten date.
-3. The person types the date into `review/manifest.json`. `confirm` refuses packets with a missing or invalid date.
-4. `split` writes one PDF per packet and never overwrites a file. Source PDFs are not modified.
-5. `verify` checks the file count and that the page counts add up.
-
-The date step is manual on purpose. The tool does not guess handwriting.
-
-![ghf-split overview: the contact sheet a person reviews, the split and verify output, and the five steps](docs/overview.png)
+![ghf-split overview: before and after, the contact sheet, the split and verify output, and the five steps](docs/overview.png)
 
 ## Run the demo
 
